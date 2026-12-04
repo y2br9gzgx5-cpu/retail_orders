@@ -1,0 +1,37 @@
+shop: Связной
+categories:
+  - name: Смартфоны
+    id: 1
+  - name: Аксессуары
+    id: 2
+goods:
+  - id: 1
+    category: 1
+    model: apple/iphone/15
+    name: iPhone 15
+    price: 80000
+    price_rrc: 85000
+    quantity: 10
+    parameters:
+      Цвет: Черный
+      Память: 128GB
+  - id: 2
+    category: 1
+    model: samsung/galaxy/s24
+    name: Samsung Galaxy S24
+    price: 70000
+    price_rrc: 75000
+    quantity: 5
+    parameters:
+      Цвет: Серый
+      Память: 256GB
+  - id: 3
+    category: 2
+    model: apple/airpods/pro
+    name: AirPods Pro
+    price: 20000
+    price_rrc: 22000
+    quantity: 20
+    parameters:
+      Цвет: Белый
+      Тип: TWS
