@@ -6,6 +6,7 @@ from rest_framework.views import APIView
 from .models import Order, OrderItem
 from catalog.models import ProductInfo
 from drf_spectacular.utils import extend_schema
+from .emails import send_order_confirmation_email, send_order_invoice_email
 from .serializers import OrderSerializer, OrderItemSerializer, ContactSerializer
 
 
@@ -83,5 +84,8 @@ class OrderConfirmView(APIView):
         basket.status = 'new'
         basket.contact = contact
         basket.save()
+
+        send_order_confirmation_email(basket)
+        send_order_invoice_email(basket)
 
         return Response({"message": "Заказ успешно оформлен!", "order_id": basket.id}, status=status.HTTP_201_CREATED)
